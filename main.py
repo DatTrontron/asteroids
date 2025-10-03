@@ -3,6 +3,7 @@ from constants import *
 from player import *
 from asteroid import *
 from asteroidfield import *
+from circleshape import *
 pygame.init()
 pygame.display.init()
 clock = pygame.time.Clock()
@@ -26,6 +27,10 @@ def main():
         for entry in drawable:
             entry.draw(screen)
         updatable.update(dt)
+        for object in asteroids:
+            me.check_collision(object)
+            if me.check_collision(object) == True:
+                raise SystemExit("Game Over!")
         pygame.display.flip()
         clock.tick(60)
         
