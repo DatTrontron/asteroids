@@ -4,7 +4,7 @@ from player import *
 pygame.init()
 pygame.display.init()
 clock = pygame.time.Clock()
-dt = 0
+dt = clock.tick(60) / 1000
 me = Player(SCREEN_WIDTH /2, SCREEN_HEIGHT /2)
 
 def main():
@@ -15,9 +15,10 @@ def main():
                 return
         pygame.Surface.fill(screen, (0,0,0))
         me.draw(screen)
+        me.update(dt)
         pygame.display.flip()
         clock.tick(60)
-        dt = clock.tick(60) / 1000
+        
         
     #print("Starting Asteroids!")
     #print(f"Screen width: {SCREEN_WIDTH}")
