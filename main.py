@@ -1,14 +1,20 @@
 import pygame
 from constants import *
 from player import *
+from asteroid import *
+from asteroidfield import *
 pygame.init()
 pygame.display.init()
 clock = pygame.time.Clock()
 dt = clock.tick(60) / 1000
 updatable = pygame.sprite.Group()
 drawable = pygame.sprite.Group()
+asteroids = pygame.sprite.Group()
 Player.containers = (updatable, drawable)
 me = Player(SCREEN_WIDTH /2, SCREEN_HEIGHT /2)
+Asteroid.containers = (asteroids, updatable, drawable)
+AsteroidField.containers = (updatable)
+test = AsteroidField()
 
 def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
