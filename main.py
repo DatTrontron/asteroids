@@ -35,7 +35,7 @@ def main():
                 bullet.check_collision(object)
                 if bullet.check_collision(object) == True:
                     bullet.kill()
-                    object.kill()
+                    object.split()
         for object in asteroids:
             me.check_collision(object)
             if me.check_collision(object) == True:
