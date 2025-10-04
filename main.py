@@ -31,6 +31,12 @@ def main():
             entry.draw(screen)
         updatable.update(dt)
         for object in asteroids:
+            for bullet in shots:
+                bullet.check_collision(object)
+                if bullet.check_collision(object) == True:
+                    bullet.kill()
+                    object.kill()
+        for object in asteroids:
             me.check_collision(object)
             if me.check_collision(object) == True:
                 raise SystemExit("Game Over!")
